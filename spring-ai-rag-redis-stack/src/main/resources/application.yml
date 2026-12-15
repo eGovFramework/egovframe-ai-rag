@@ -121,3 +121,12 @@ chat:
   memory:
     max-messages: 20
 
+# Actuator : health 만 노출
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
