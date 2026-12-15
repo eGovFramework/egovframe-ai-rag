@@ -191,3 +191,12 @@ chat:
   memory:
     max-messages: 20
 
+# Actuator : health 만 노출 (Docker HEALTHCHECK · k8s probe)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
