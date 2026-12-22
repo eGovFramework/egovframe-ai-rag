@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.egovframe.rte.ai.core.document.EgovZipDocumentGuard;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.document.DocumentReader;
 import org.springframework.beans.factory.annotation.Value;
@@ -95,6 +96,8 @@ public class EgovHwpxReader implements DocumentReader {
         }
 
         File file = resource.getFile();
+        // hwpxlib 은 외부 엔티티를 그대로 해석하므로 먼저 검사한다.
+        EgovZipDocumentGuard.defaults().check(file.toPath());
         HWPXFile hwpxFile = HWPXReader.fromFile(file);
 
         String content = TextExtractor.extract(

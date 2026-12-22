@@ -117,7 +117,7 @@ PARAMETER temperature 0.3
 
 ### 사용 모델 소개
 
-- 본 프로젝트에서는 [ko-sroberta-multitask](https://huggingface.co/jhgan/ko-sroberta-multitask) 모델을 기본으로 사용한다.
+- 본 프로젝트는 [ko-sroberta-multitask](https://huggingface.co/jhgan/ko-sroberta-multitask) 모델을 예로 들어 설명한다.
 - Python에서 가상 환경을 설정하고 필요한 패키지를 설치하며, 모델을 `Onnx` 포맷으로 익스포트한다.
 - 익스포트가 완료되면 Embedding에 사용되는 `tokenizer.json` 및 `model.onnx` 파일이 생성된다.
 - 생성된 파일의 배치 경로는 프로젝트마다 다르므로 각 프로젝트 README의 `사전 준비` 항목을 참고한다.
@@ -170,7 +170,7 @@ optimum-cli export onnx -m jhgan/ko-sroberta-multitask .
 
 ### 방법 2: 대체 익스포트 방법
 
-방법 1로 정상적으로 익스포트되지 않는 경우 다음 방법을 시도한다. **패키지를 묶어서 설치하는 것**이 차이점이며, **[google/embeddinggemma-300m](https://huggingface.co/google/embeddinggemma-300m)** 같은 일부 모델에서 필요하다.
+방법 1로 정상적으로 익스포트되지 않는 경우 다음 방법을 시도한다. **패키지를 묶어서 설치하는 것**이 차이점이다.
 
 #### 윈도우 환경
 
@@ -195,7 +195,7 @@ hf auth login
 
 # 7. 모델을 ONNX 포맷으로 익스포트
 optimum-cli export onnx --model [모델명] [export 경로]
-# 예: optimum-cli export onnx --model google/embeddinggemma-300m .
+# 예: optimum-cli export onnx --model jhgan/ko-sroberta-multitask .
 
 # 8. 생성된 파일들을 각 프로젝트의 모델 경로로 이동
 ```
@@ -223,7 +223,7 @@ hf auth login
 
 # 7. 모델을 ONNX 포맷으로 익스포트
 optimum-cli export onnx --model [모델명] [export 경로]
-# 예: optimum-cli export onnx --model google/embeddinggemma-300m .
+# 예: optimum-cli export onnx --model jhgan/ko-sroberta-multitask .
 
 # 8. 생성된 파일들을 각 프로젝트의 모델 경로로 이동
 ```

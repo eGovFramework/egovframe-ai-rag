@@ -190,6 +190,11 @@
             <groupId>kr.dogfoot</groupId>
             <artifactId>hwpxlib</artifactId>
         </dependency>
+        <!-- 표준프레임워크 실행환경 AI 공통 (HWPX 파싱 전 보안 검사) -->
+        <dependency>
+            <groupId>org.egovframe.rte</groupId>
+            <artifactId>egovframe-rte-ai-core</artifactId>
+        </dependency>
 
         <!-- Lombok -->
         <dependency>
