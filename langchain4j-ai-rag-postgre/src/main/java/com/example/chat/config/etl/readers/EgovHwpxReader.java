@@ -8,6 +8,7 @@ import kr.dogfoot.hwpxlib.tool.textextractor.TextExtractMethod;
 import kr.dogfoot.hwpxlib.tool.textextractor.TextExtractor;
 import kr.dogfoot.hwpxlib.tool.textextractor.TextMarks;
 import lombok.extern.slf4j.Slf4j;
+import org.egovframe.rte.ai.core.document.EgovZipDocumentGuard;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
@@ -116,6 +117,8 @@ public class EgovHwpxReader {
                 Files.copy(inputStream, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
             }
 
+            // hwpxlib 은 외부 엔티티를 그대로 해석하므로 먼저 검사한다.
+            EgovZipDocumentGuard.defaults().check(tempFile.toPath());
             HWPXFile hwpxFile = HWPXReader.fromFile(tempFile);
             String content = TextExtractor.extract(
                     hwpxFile,
